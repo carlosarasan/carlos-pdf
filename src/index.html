@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Carlos PDF</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Barra superior -->
+  <header id="topbar">
+    <div class="brand"><span class="logo">C</span><span class="brand-name">Carlos <b>PDF</b></span></div>
+    <div class="tb-group">
+      <button class="tb" data-act="open" title="Abrir PDF (Ctrl+O)"><i data-icon="open"></i><span>Abrir</span></button>
+      <button class="tb" data-act="save" title="Salvar (Ctrl+S)"><i data-icon="save"></i><span>Salvar</span></button>
+      <button class="tb" data-act="saveas" title="Salvar como (Ctrl+Shift+S)"><i data-icon="saveas"></i><span>Salvar como</span></button>
+      <button class="tb" data-act="share" title="Salvar e enviar (WhatsApp, e-mail, Drive…)"><i data-icon="share"></i><span>Enviar</span></button>
+    </div>
+    <div class="tb-sep"></div>
+    <div class="tb-group">
+      <button class="tb icon-only" data-act="undo" title="Desfazer (Ctrl+Z)"><i data-icon="undo"></i></button>
+      <button class="tb icon-only" data-act="redo" title="Refazer (Ctrl+Y)"><i data-icon="redo"></i></button>
+    </div>
+    <div class="tb-sep"></div>
+    <div class="tb-group">
+      <button class="tb icon-only" data-act="zoomout" title="Diminuir zoom"><i data-icon="minus"></i></button>
+      <button class="tb zoom-label" data-act="zoomfit" title="Ajustar à largura"><span id="zoomLabel">100%</span></button>
+      <button class="tb icon-only" data-act="zoomin" title="Aumentar zoom"><i data-icon="plus"></i></button>
+    </div>
+    <div class="page-indicator"><input id="pageInput" type="text" inputmode="numeric" value="1"><span id="pageCount">/ 0</span></div>
+    <div class="spacer"></div>
+    <div class="search-box" id="searchBox">
+      <i data-icon="search"></i>
+      <input id="searchInput" type="search" placeholder="Buscar no PDF…">
+      <span id="searchInfo"></span>
+      <button class="tb icon-only mini" data-act="searchprev" title="Anterior"><i data-icon="up"></i></button>
+      <button class="tb icon-only mini" data-act="searchnext" title="Próximo"><i data-icon="down"></i></button>
+    </div>
+    <button class="tb icon-only" data-act="pages" title="Mostrar/ocultar páginas"><i data-icon="pages"></i></button>
+    <button class="tb icon-only" data-act="fullscreen" title="Tela cheia (F11)"><i data-icon="fullscreen"></i></button>
+  </header>
+
+  <!-- Barra de propriedades da ferramenta -->
+  <div id="propbar"></div>
+
+  <div id="main">
+    <!-- Ferramentas -->
+    <nav id="toolbar">
+      <button class="tool" data-tool="select" title="Selecionar e mover (V)"><i data-icon="select"></i><span>Selecionar</span></button>
+      <button class="tool" data-tool="hand" title="Mão - rolar a página (H)"><i data-icon="hand"></i><span>Mão</span></button>
+      <button class="tool" data-tool="pen" title="Caneta (P)"><i data-icon="pen"></i><span>Caneta</span></button>
+      <button class="tool" data-tool="magic" title="Escrita mágica: sua letra vira letra bonita"><i data-icon="magic"></i><span>Escrita mágica</span></button>
+      <button class="tool" data-tool="highlight" title="Marcador de texto (M)"><i data-icon="highlight"></i><span>Marcador</span></button>
+      <button class="tool" data-tool="eraser" title="Borracha (E)"><i data-icon="eraser"></i><span>Borracha</span></button>
+      <button class="tool" data-tool="text" title="Adicionar texto (T)"><i data-icon="text"></i><span>Texto</span></button>
+      <button class="tool" data-tool="edittext" title="Editar texto do PDF"><i data-icon="edittext"></i><span>Editar texto</span></button>
+      <button class="tool" data-tool="shape" title="Formas"><i data-icon="shape"></i><span>Formas</span></button>
+      <button class="tool" data-tool="sign" title="Assinatura"><i data-icon="sign"></i><span>Assinar</span></button>
+      <button class="tool" data-tool="stamp" title="Carimbos e símbolos"><i data-icon="stamp"></i><span>Carimbos</span></button>
+      <button class="tool" data-tool="image" title="Inserir imagem"><i data-icon="image"></i><span>Imagem</span></button>
+      <button class="tool" data-tool="note" title="Nota adesiva"><i data-icon="note"></i><span>Nota</span></button>
+      <button class="tool" data-tool="whiteout" title="Corretivo e tarja"><i data-icon="whiteout"></i><span>Corretivo</span></button>
+    </nav>
+
+    <!-- Miniaturas das páginas -->
+    <aside id="sidebar">
+      <div class="side-head">Páginas</div>
+      <div id="thumbs"></div>
+      <div class="side-actions">
+        <button class="side-btn" data-act="addblank"><i data-icon="fileplus"></i>Página em branco</button>
+        <button class="side-btn" data-act="merge"><i data-icon="merge"></i>Juntar outro PDF</button>
+      </div>
+    </aside>
+
+    <!-- Documento -->
+    <section id="viewer" tabindex="-1">
+      <div id="pagesWrap"></div>
+    </section>
+
+    <!-- Tela inicial -->
+    <section id="welcome">
+      <div class="welcome-card">
+        <div class="welcome-logo">C</div>
+        <h1>Carlos <b>PDF</b></h1>
+        <p>Edite, marque, escreva e assine seus PDFs com a caneta ou com o dedo.</p>
+        <div class="welcome-actions">
+          <button class="big-btn primary" data-act="open"><i data-icon="open"></i>Abrir PDF</button>
+          <button class="big-btn" data-act="newdoc"><i data-icon="fileplus"></i>Novo documento em branco</button>
+        </div>
+        <p class="hint">Ou arraste um arquivo PDF para cá.</p>
+        <div class="feature-grid">
+          <div><i data-icon="pen"></i>Caneta com pressão e traço suave</div>
+          <div><i data-icon="magic"></i>Escrita mágica: letra feia vira letra bonita</div>
+          <div><i data-icon="highlight"></i>Marcador que se ajusta ao texto</div>
+          <div><i data-icon="shape"></i>Segure a caneta e o desenho fica perfeito</div>
+          <div><i data-icon="edittext"></i>Edite textos do próprio PDF</div>
+          <div><i data-icon="sign"></i>Assinaturas salvas</div>
+          <div><i data-icon="pages"></i>Gire, apague, junte e organize páginas</div>
+          <div><i data-icon="whiteout"></i>Tarja de verdade (apaga o conteúdo)</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Janela de assinatura -->
+<div class="modal" id="signModal" hidden>
+  <div class="modal-card">
+    <h2>Nova assinatura</h2>
+    <p class="muted">Assine dentro do quadro com a caneta, o dedo ou o mouse.</p>
+    <div class="sign-colors" id="signColors"></div>
+    <canvas id="signPad"></canvas>
+    <div class="modal-actions">
+      <button class="btn" data-sign="clear">Limpar</button>
+      <div class="spacer"></div>
+      <button class="btn" data-sign="cancel">Cancelar</button>
+      <button class="btn primary" data-sign="ok">Salvar assinatura</button>
+    </div>
+  </div>
+</div>
+
+<!-- Janela da escrita mágica -->
+<div class="magic-pop" id="magicPop" hidden>
+  <div class="magic-title"><i data-icon="magic"></i>Escrita mágica</div>
+  <textarea id="magicText" rows="2" placeholder="Reconhecendo…"></textarea>
+  <div class="magic-fonts" id="magicFonts"></div>
+  <div class="magic-actions">
+    <button class="btn" data-magic="keep" title="Mantém sua letra, só alinha e suaviza">Só endireitar</button>
+    <button class="btn" data-magic="discard">Apagar</button>
+    <button class="btn primary" data-magic="apply">Trocar pela letra bonita</button>
+  </div>
+</div>
+
+<!-- Barra flutuante da seleção -->
+<div class="sel-bar" id="selBar" hidden>
+    <button data-sel="front" title="Trazer para frente"><i data-icon="up"></i></button>
+  <button data-sel="dup" title="Duplicar"><i data-icon="copy"></i></button>
+  <button data-sel="delete" title="Apagar"><i data-icon="trash"></i></button>
+</div>
+
+<div id="toast"></div>
+<div id="busy" hidden><div class="spinner"></div><span id="busyText">Carregando…</span></div>
+<input type="file" id="fileInput" accept="application/pdf,.pdf" multiple hidden>
+<input type="file" id="imageInput" accept="image/*" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>

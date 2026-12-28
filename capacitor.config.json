@@ -1,0 +1,6 @@
+{
+  "appId": "com.carlospdf.app",
+  "appName": "Carlos PDF",
+  "webDir": "www",
+  "android": { "allowMixedContent": false, "captureInput": true, "webContentsDebuggingEnabled": false }
+}

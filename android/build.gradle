@@ -1,0 +1,39 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.13.0'
+        classpath 'com.google.gms:google-services:4.4.4'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.10'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+apply from: "variables.gradle"
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+
+// Plugins Capacitor escritos em Kotlin (ex.: filesystem) precisam do plugin Kotlin com o AGP 8
+subprojects {
+    plugins.withId('com.android.library') {
+        if (project.file('src/main/kotlin').exists() || project.file('src/main/java').exists() && project.fileTree('src/main').include('**/*.kt').files) {
+            if (!project.plugins.hasPlugin('org.jetbrains.kotlin.android')) project.apply plugin: 'org.jetbrains.kotlin.android'
+        }
+    }
+}
