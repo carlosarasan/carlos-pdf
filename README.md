@@ -30,8 +30,6 @@ npx cap sync android
 npx cap open android
 ```
 
-O aplicativo pronto (`.apk`) está em **Releases**.
-
 ## Estrutura
 
 | Pasta | Conteúdo |
